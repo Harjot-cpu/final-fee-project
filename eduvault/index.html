@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduVault</title>
+  
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Floating Welcome Overlay -->
+<div id="welcome-overlay" style="display: none;">
+  <div class="modal-content">
+    <div class="modal-icon">🎓</div>
+    <h2 class="modal-title">Welcome to EduVault!</h2>
+    <p class="modal-desc">Your ultimate companion at <strong>Chitkara University</strong>! EduVault is here to connect you with peers, share resources, buy/sell essentials, and navigate university life with ease.</p>
+    <input type="text" id="user-name-input" placeholder="What's your name?" class="input-full" style="margin-bottom: 1rem; text-align: center;">
+    <button class="modal-btn" onclick="saveNameAndStart()">Let's Get Started</button>
+  </div>
+</div>
+
+<nav>
+    <button onclick="window.location.href='index.html'">Home</button>
+    <button onclick="window.location.href='education.html'">Education</button>
+    <button onclick="window.location.href='market.html'">Market</button>
+    <button onclick="window.location.href='blog.html'">Blog</button>
+    <button onclick="window.location.href='map.html'">Map</button>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">🌙</button>
+  </nav>
+
+<header>
+  <h1 id="home">📚 EduVault</h1>
+  <h3 id="greeting" class="greeting-text"></h3>
+  <p class="header-desc">The all-in-one digital campus hub designed exclusively for <strong>Chitkara University</strong> students.</p>
+</header>
+
+<main>
+  <section class="explore-section">
+    <h2>Explore EduVault</h2>
+    <p class="explore-desc">Whether you're hunting for semester study notes, looking to buy second-hand textbooks, asking questions about hostel facilities, or just trying to find a specific block on the campus map—we've got you covered.</p>
+    <p class="explore-prompt">Choose a section below to get started:</p>
+    <div class="explore-grid">
+      <button class="explore-btn explore-card" onclick="window.location.href='education.html'">📖 Study Resources</button>
+      <button class="explore-btn explore-card" onclick="window.location.href='market.html'">🛒 Buy & Sell</button>
+      <button class="explore-btn explore-card" onclick="window.location.href='blog.html'">💬 Ask & Answer</button>
+      <button class="explore-btn explore-card" onclick="window.location.href='map.html'">🗺️ Campus Map</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="footer-text">EduVault &copy; 2025 — Built exclusively for the students of Chitkara University. 🎓</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

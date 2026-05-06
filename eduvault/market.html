@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace - EduVault</title>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Floating Rules Overlay -->
+<div id="rules-overlay" style="display: none;">
+  <div class="modal-content">
+    <div class="modal-icon">📜</div>
+    <h2 class="modal-title">Marketplace Rules</h2>
+    <p class="modal-desc" style="text-align: left;">
+      Please abide by these simple rules to keep our marketplace safe and useful for everyone:<br><br>
+      ✅ <strong>Be Honest:</strong> Accurately describe the condition of your items.<br>
+      ✅ <strong>Fair Pricing:</strong> Keep prices reasonable for fellow students.<br>
+      ❌ <strong>No Prohibited Items:</strong> Do not sell illegal, dangerous, or banned items.<br>
+      ❌ <strong>No Spam:</strong> Avoid posting the exact same item multiple times.
+    </p>
+    <button class="modal-btn" onclick="acceptRules('market')">I Agree</button>
+  </div>
+</div>
+<script>
+  if (!sessionStorage.getItem('rules_market_accepted')) {
+    document.getElementById('rules-overlay').style.display = 'flex';
+  }
+  function acceptRules(page) {
+    sessionStorage.setItem('rules_' + page + '_accepted', 'true');
+    document.getElementById('rules-overlay').style.display = 'none';
+  }
+</script>
+
+<nav>
+    <button onclick="window.location.href='index.html'">Home</button>
+    <button onclick="window.location.href='education.html'">Education</button>
+    <button onclick="window.location.href='market.html'">Market</button>
+    <button onclick="window.location.href='blog.html'">Blog</button>
+    <button onclick="window.location.href='map.html'">Map</button>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">🌙</button>
+  </nav>
+
+<header>
+  <h1>🛒 Student Marketplace</h1>
+  <h3 id="greeting" class="greeting-text"></h3>
+</header>
+
+<main>
+<section id="market">
+  <p>Buy and sell items within the college community.</p>
+
+  <article>
+    <h3>Post an Item for Sale</h3>
+    <p>
+      <label>Item Name</label>
+      <input type="text" id="item-name" placeholder="e.g. Engineering Maths Textbook" class="input-full">
+    </p>
+    <p>
+      <label>Description</label>
+      <textarea id="item-desc" placeholder="Condition, edition, etc." class="input-full"></textarea>
+    </p>
+    
+    <div class="flex-row">
+      <p class="flex-1">
+        <label>Price (₹)</label>
+        <input type="number" id="item-price" placeholder="e.g. 250" class="input-full">
+      </p>
+      <p class="flex-1">
+        <label>Condition</label>
+        <select id="item-condition" class="input-full">
+          <option value="New">Like New</option>
+          <option value="Good">Good</option>
+          <option value="Fair">Fair</option>
+        </select>
+      </p>
+    </div>
+
+    <div class="flex-row">
+      <p class="flex-1">
+        <label>Hostel / Block</label>
+        <input type="text" id="item-hostel" placeholder="e.g. BH-1" class="input-full">
+      </p>
+      <p class="flex-1">
+        <label>Contact Info</label>
+        <input type="text" id="item-contact" placeholder="Phone / Insta / Email" class="input-full">
+      </p>
+    </div>
+    <button onclick="postListing()">Post Listing</button>
+  </article>
+
+  <h3>Current Listings</h3>
+  <div id="listings-container">
+    <p>No listings yet. Be the first to post!</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="footer-text">EduVault &copy; 2025 — Built exclusively for the students of Chitkara University. 🎓</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

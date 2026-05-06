@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Map - EduVault</title>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <button onclick="window.location.href='index.html'">Home</button>
+    <button onclick="window.location.href='education.html'">Education</button>
+    <button onclick="window.location.href='market.html'">Market</button>
+    <button onclick="window.location.href='blog.html'">Blog</button>
+    <button onclick="window.location.href='map.html'">Map</button>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">🌙</button>
+  </nav>
+
+<header>
+  <h1>🗺️ Campus Map</h1>
+  <h3 id="greeting" class="greeting-text"></h3>
+</header>
+
+<main>
+<section id="map">
+  <p style="text-align: center; margin-bottom: 1rem;">Find your way around campus.</p>
+  
+  <div style="text-align: center; margin-bottom: 1.5rem;">
+    <button id="btn-himachal" onclick="setMap('himachal')" style="margin-right: 10px;">Himachal Campus Map</button>
+    <button id="btn-punjab" onclick="setMap('punjab')" style="background-color: var(--card-bg); color: var(--text); border: 1px solid var(--border);">Punjab Campus Map</button>
+  </div>
+
+  <article style="padding: 0; overflow: hidden; border-radius: 12px; min-height: 700px; display: flex; justify-content: center; align-items: center; background: #fff;">
+    <iframe id="map-iframe" src="Map_of_CU himachal.pdf" width="100%" height="700px" style="border: none; display: block;">
+      <p>This browser does not support inline PDFs. Please download the PDF to view it.</p>
+    </iframe>
+    <img id="map-img" src="Punjab-Campus.jpg" alt="Punjab Campus Map" style="display: none; max-width: 100%; max-height: 700px; object-fit: contain;">
+  </article>
+
+  <!-- Punjab Campus  -->
+  <div id="punjab-info" style="display: none; margin-top: 3rem;">
+    <h2 style="text-align: center; margin-bottom: 2rem;">Explore Punjab Campus</h2>
+    <div class="subjects-grid">
+      
+      <!-- Educational & Work Spaces -->
+      <details class="subject-card" style="border-left: 4px solid #3b82f6;">
+        <summary style="color: #3b82f6;">🏢 Educational & Work Spaces</summary>
+        <details>
+          <summary>📚 Academic Blocks</summary>
+          <p>Primary hubs include the <strong>Babbage, Turing, Einstein, Galileo, and Newton Blocks</strong>. Each features amphitheatre-style classrooms designed for interactive discussions.</p>
+        </details>
+        <details>
+          <summary>🎤 Presentation & Events</summary>
+          <p>The <strong>Exploratorium</strong> is the main world-class auditorium for large-scale academic and non-academic events.</p>
+        </details>
+        <details>
+          <summary>💻 Specialized Labs</summary>
+          <p>Over 25 high-tech laboratories are available, including the iOS Development Centre, Capgemini Code Experience Center, and the JioGames Innovation Centre.</p>
+        </details>
+        <details>
+          <summary>🚀 Innovation & Startups</summary>
+          <p>The campus offers over 15,000 sq. ft. of Incubation Space for student startups and budding entrepreneurs.</p>
+        </details>
+        <details>
+          <summary>📖 Library</summary>
+          <p>The <strong>Learning Resource Center</strong> is a 24/7 Wi-Fi-enabled space with extensive digital and physical resources.</p>
+        </details>
+      </details>
+
+      <!-- Parks & Landmarks -->
+      <details class="subject-card" style="border-left: 4px solid #10b981;">
+        <summary style="color: #10b981;">🌳 Parks & Landmarks</summary>
+        <details>
+          <summary>🌿 Green Spaces</summary>
+          <p>Approximately 53.67% of the campus is a green belt, featuring landscaped gardens, vertical gardens, and terrace gardens.</p>
+        </details>
+        <details>
+          <summary>☀️ Solar Lounge</summary>
+          <p>An eco-friendly outdoor relaxation space where students can charge mobile devices using renewable solar power.</p>
+        </details>
+        <details>
+          <summary>🏛️ Cultural Landmarks</summary>
+          <ul>
+            <li><strong>Dhaba & Haveli:</strong> Replicas of traditional Punjabi architecture.</li>
+            <li><strong>Sculpture Garden:</strong> A tranquil outdoor space blending art with nature.</li>
+            <li><strong>The Spectacles:</strong> An on-campus museum showcasing the history of Chitkara and Punjab culture.</li>
+          </ul>
+        </details>
+      </details>
+
+      <!-- Sports & Recreation -->
+      <details class="subject-card" style="border-left: 4px solid #f59e0b;">
+        <summary style="color: #f59e0b;">⚽ Sports & Recreation</summary>
+        <details>
+          <summary>🏏 Outdoor Facilities</summary>
+          <p>Features a 1,70,000 sq. ft. Cricket Ground with four practice nets, a 60,000 sq. ft. Football Ground, AITA-standard Tennis Courts (Cross Courts) with floodlights, and a Kabaddi Ground.</p>
+        </details>
+        <details>
+          <summary>🏓 Indoor Sports Complex</summary>
+          <p>Includes facilities for Badminton, Table Tennis (with 50+ tables), Chess, Carrom, and Pool.</p>
+        </details>
+        <details>
+          <summary>🏋️ Fitness</summary>
+          <p>Students have access to a well-equipped Gym Hall and a Jogging Track.</p>
+        </details>
+      </details>
+
+      <!-- Food & Dining -->
+      <details class="subject-card" style="border-left: 4px solid #ef4444;">
+        <summary style="color: #ef4444;">🍔 Food & Dining</summary>
+        <details>
+          <summary>🍕 Square 1 & Square 2</summary>
+          <p>The primary university food courts and most popular student hangout spots.</p>
+        </details>
+        <details>
+          <summary>☕ Specialty Cafes</summary>
+          <p>Includes a Pizzeria, Chai Chasa Bar, and coffee snack outlets scattered throughout the campus.</p>
+        </details>
+        <details>
+          <summary>🍛 The Dhaba</summary>
+          <p>Provides authentic local Punjabi cuisine in a traditional setting.</p>
+        </details>
+      </details>
+
+      <!-- Hostel & Residential -->
+      <details class="subject-card" style="border-left: 4px solid #8b5cf6;">
+        <summary style="color: #8b5cf6;">🛏️ Hostel & Residential</summary>
+        <details>
+          <summary>🏘️ Hostels (Ibatuda)</summary>
+          <p>Main hostels include <strong>Columbus, Vasco, IBN, Armstrong, Marco Polo, and Magellen</strong>.</p>
+        </details>
+        <details>
+          <summary>✨ Amenities</summary>
+          <p>Each hostel features common rooms with TVs, indoor games, solar-powered water heating, and a mess serving meals four times a day.</p>
+        </details>
+        <details>
+          <summary>🏥 Support Services</summary>
+          <p>In-campus facilities include banking/ATMs, courier services, salon services, and a medical center.</p>
+        </details>
+      </details>
+
+    </div>
+  </div>
+
+  <!-- Himachal Campus Detailed Info -->
+  <div id="himachal-info" style="display: block; margin-top: 3rem;">
+    <h2 style="text-align: center; margin-bottom: 2rem;">Explore Himachal Campus</h2>
+    <div class="subjects-grid">
+      
+      <!-- Educational & Work Spaces -->
+      <details class="subject-card" style="border-left: 4px solid #3b82f6;">
+        <summary style="color: #3b82f6;">🏢 Educational & Work Spaces</summary>
+        <details>
+          <summary>📚 Academic Blocks</summary>
+          <p>There are four main blocks housing different departments. Key locations include the <strong>Aryabhatta Block</strong>, often serving as the central academic hub.</p>
+        </details>
+        <details>
+          <summary>🔬 Instrumentation Centre (CUCSIF)</summary>
+          <p>A specialized research facility with over 50 advanced pieces of equipment like HPLC and FTIR for industry-academia collaboration.</p>
+        </details>
+        <details>
+          <summary>🎤 Presentation Venues</summary>
+          <p>Includes a fully equipped state-of-the-art auditorium and seminar halls with modern audio-visual systems.</p>
+        </details>
+        <details>
+          <summary>💻 Specialized Labs</summary>
+          <p>Specialized facilities like the Engineering Physics Lab, Computer Aided Design Lab, and Microcontrollers Lab support hands-on learning.</p>
+        </details>
+      </details>
+
+      <!-- Food & Social Hubs -->
+      <details class="subject-card" style="border-left: 4px solid #ef4444;">
+        <summary style="color: #ef4444;">🍔 Food & Social Hubs</summary>
+        <details>
+          <summary>🍕 Square One</summary>
+          <p>A major food court on campus, similar to the Punjab branch, serving as a primary social hub.</p>
+        </details>
+        <details>
+          <summary>☕ Tea Quotient (TQ)</summary>
+          <p>A popular cafeteria where students often gather for snacks and creative culinary experiments.</p>
+        </details>
+        <details>
+          <summary>🍛 The Cafeteria</summary>
+          <p>A larger, clean dining space offering regional, traditional Indian, and international cuisines.</p>
+        </details>
+        <details>
+          <summary>🏪 Cafe Outlets</summary>
+          <p>Specific brands like Venky’s, Baskin-Robbins, and various tuck shops are available for quick bites.</p>
+        </details>
+      </details>
+
+      <!-- Sports & Fitness -->
+      <details class="subject-card" style="border-left: 4px solid #f59e0b;">
+        <summary style="color: #f59e0b;">⚽ Sports & Fitness</summary>
+        <details>
+          <summary>🎾 Outdoor Courts</summary>
+          <p>Professionally maintained grounds for Basketball, Volleyball, and Lawn Tennis.</p>
+        </details>
+        <details>
+          <summary>🏏 Fields</summary>
+          <p>Dedicated areas for Football and a smaller-sized Cricket Ground.</p>
+        </details>
+        <details>
+          <summary>🏓 Indoor Complex</summary>
+          <p>Facilities for Badminton, Table Tennis (with dedicated tables), Chess, and Carrom.</p>
+        </details>
+        <details>
+          <summary>🏋️ Fitness</summary>
+          <p>A well-equipped Gym Hall and a Jogging Track for daily exercise.</p>
+        </details>
+      </details>
+
+      <!-- Hostel & Residential -->
+      <details class="subject-card" style="border-left: 4px solid #8b5cf6;">
+        <summary style="color: #8b5cf6;">🛏️ Hostel & Residential</summary>
+        <details>
+          <summary>🏘️ Hostel Blocks</summary>
+          <p>Key hostels include <strong>Aryabhatta, Sarabhai, Bose, Kaplan</strong>, and the multi-storey <strong>Gargi Girls Hostel</strong>.</p>
+        </details>
+        <details>
+          <summary>✨ Amenities</summary>
+          <p>Rooms are semi-furnished with beds, study tables, and almirahs. Facilities include 24/7 high-speed Wi-Fi, laundry services, and common rooms with TVs and induction cooktops.</p>
+        </details>
+        <details>
+          <summary>🏥 Essential Services</summary>
+          <p>The campus includes a 24-hour Medical Centre, an ATM (UCO Bank), and regular transport services to nearby cities like Chandigarh and Pinjore.</p>
+        </details>
+      </details>
+      
+      <!-- Parks & Landmarks -->
+      <details class="subject-card" style="border-left: 4px solid #10b981;">
+        <summary style="color: #10b981;">🌳 Parks & Landmarks</summary>
+        <details>
+          <summary>🌿 Landscaped Gardens</summary>
+          <p>The campus features well-maintained green spaces and gardens for student relaxation and informal gatherings.</p>
+        </details>
+        <details>
+          <summary>🏞️ Scenery</summary>
+          <p>The location in the foothills of Himachal offers a scenic and peaceful backdrop compared to urban campuses.</p>
+        </details>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  function setMap(campus) {
+    const iframe = document.getElementById('map-iframe');
+    const img = document.getElementById('map-img');
+    const btnHimachal = document.getElementById('btn-himachal');
+    const btnPunjab = document.getElementById('btn-punjab');
+    const punjabInfo = document.getElementById('punjab-info');
+    const himachalInfo = document.getElementById('himachal-info');
+
+    if (campus === 'himachal') {
+      iframe.style.display = 'block';
+      img.style.display = 'none';
+      punjabInfo.style.display = 'none';
+      if (himachalInfo) himachalInfo.style.display = 'block';
+      btnHimachal.style.backgroundColor = 'var(--accent)';
+      btnHimachal.style.color = '#fff';
+      btnHimachal.style.border = 'none';
+      btnPunjab.style.backgroundColor = 'var(--card-bg)';
+      btnPunjab.style.color = 'var(--text)';
+      btnPunjab.style.border = '1px solid var(--border)';
+    } else {
+      iframe.style.display = 'none';
+      img.style.display = 'block';
+      punjabInfo.style.display = 'block';
+      if (himachalInfo) himachalInfo.style.display = 'none';
+      img.src = 'Punjab-Campus.jpg';
+
+      btnPunjab.style.backgroundColor = 'var(--accent)';
+      btnPunjab.style.color = '#fff';
+      btnPunjab.style.border = 'none';
+      btnHimachal.style.backgroundColor = 'var(--card-bg)';
+      btnHimachal.style.color = 'var(--text)';
+      btnHimachal.style.border = '1px solid var(--border)';
+    }
+  }
+
+  // Initialize the correct view on load
+  window.addEventListener('DOMContentLoaded', () => {
+    setMap('himachal');
+  });
+</script>
+</main>
+
+<footer>
+  <p class="footer-text">EduVault &copy; 2025 — Built exclusively for the students of Chitkara University. 🎓</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

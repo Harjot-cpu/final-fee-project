@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Education - EduVault</title>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <button onclick="window.location.href='index.html'">Home</button>
+    <button onclick="window.location.href='education.html'">Education</button>
+    <button onclick="window.location.href='market.html'">Market</button>
+    <button onclick="window.location.href='blog.html'">Blog</button>
+    <button onclick="window.location.href='map.html'">Map</button>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">🌙</button>
+  </nav>
+
+<header>
+  <h1>📚 Education</h1>
+  <h3 id="greeting" class="greeting-text"></h3>
+</header>
+
+<main>
+<section id="education">
+  <div style="text-align: center; margin-bottom: 2rem;">
+    <h2 style="margin-bottom: 0.5rem; font-size: 2.2rem; border: none;">📖 2nd Semester Resources</h2>
+    <p style="color: var(--text-light);">Topics, references, past questions, and quick notes for each subject.</p>
+  </div>
+
+  <div class="subjects-grid">
+    <details class="subject-card">
+      <summary>Mathematics II</summary>
+      <details>
+        <summary>📋 Topics</summary>
+        <ul>
+          <li>Differential Equations (ODE – 1st & 2nd order)</li>
+          <li>Laplace Transforms & Inverse Laplace</li>
+          <li>Fourier Series & Transforms</li>
+          <li>Partial Differential Equations</li>
+          <li>Numerical Methods (Newton-Raphson, Runge-Kutta)</li>
+          <li>Vector Calculus (Gradient, Divergence, Curl)</li>
+        </ul>
+      </details>
+      <details>
+        <summary>📚 References</summary>
+        <p>
+          <em>Higher Engineering Mathematics – B.S. Grewal</em><br>
+          <em>Advanced Engineering Math – Kreyszig</em><br>
+          <em>Engineering Mathematics – R.K. Jain</em>
+        </p>
+      </details>
+      <details>
+        <summary>❓ Questions</summary>
+        <p><em>Previous year questions will be added soon. Focus on standard PDE derivations.</em></p>
+      </details>
+      <details>
+        <summary>📝 Notes</summary>
+        <blockquote>Laplace transform turns differential equations into algebraic ones. Use the standard table — memorise L{eat}, L{sin(at)}, L{cos(at)} first.</blockquote>
+      </details>
+    </details>
+
+    <details class="subject-card">
+      <summary>Engineering Physics</summary>
+      <details>
+        <summary>📋 Topics</summary>
+        <ul>
+          <li>Wave Optics – Interference, Diffraction, Polarization</li>
+          <li>Quantum Mechanics – Wave-particle duality, Schrödinger Equation</li>
+          <li>Laser & Fibre Optics</li>
+          <li>Semiconductor Physics & Band Theory</li>
+          <li>Superconductivity & Nanotechnology</li>
+        </ul>
+      </details>
+      <details>
+        <summary>📚 References</summary>
+        <p>
+          <em>Engineering Physics – Gaur & Gupta</em><br>
+          <em>Concepts of Modern Physics – Beiser</em><br>
+          <em>University Physics – Young & Freedman</em>
+        </p>
+      </details>
+      <details>
+        <summary>❓ Questions</summary>
+        <p><em>Previous year questions will be added soon. Expect numericals on path difference.</em></p>
+      </details>
+      <details>
+        <summary>📝 Notes</summary>
+        <blockquote>For interference – path difference = nλ (bright), (2n-1)λ/2 (dark). In quantum, ψ² gives probability density.</blockquote>
+      </details>
+    </details>
+
+    <details class="subject-card">
+      <summary>Basic Electrical Engineering</summary>
+      <details>
+        <summary>📋 Topics</summary>
+        <ul>
+          <li>DC Circuits – Kirchhoff's Laws, Thevenin's & Norton's Theorem</li>
+          <li>AC Circuits – Phasors, Impedance, Power Factor</li>
+          <li>Transformers – Ideal & Practical, Efficiency</li>
+          <li>DC Machines – Motor & Generator</li>
+          <li>3-Phase Systems – Star & Delta</li>
+        </ul>
+      </details>
+      <details>
+        <summary>📚 References</summary>
+        <p>
+          <em>Basic Electrical Engineering – Nagrath & Kothari</em><br>
+          <em>Electrical Technology – B.L. Theraja</em>
+        </p>
+      </details>
+      <details>
+        <summary>❓ Questions</summary>
+        <p><em>Previous year questions will be added soon. Practice Thevenin equivalence circuits.</em></p>
+      </details>
+      <details>
+        <summary>📝 Notes</summary>
+        <blockquote>Thevenin: remove load, find Voc and Rth by deactivating sources. Power Factor = cos φ; unity PF = purely resistive load.</blockquote>
+      </details>
+    </details>
+
+    <details class="subject-card">
+      <summary>Fundamentals of C Programming</summary>
+      <details>
+        <summary>📋 Topics</summary>
+        <ul>
+          <li>History of C, Preprocessor directives, Input/Output</li>
+          <li>Control Flow Statements, Arrays, Strings</li>
+          <li>Functions and Recursion</li>
+          <li>Pointers, Dynamic Memory Allocation, Memory Leaks</li>
+          <li>User-Defined Data Types (Structures, Unions, Enumerations)</li>
+          <li>File Handling, Preprocessor Directives, Bit Fields</li>
+        </ul>
+      </details>
+      <details>
+        <summary>📚 References</summary>
+        <p>
+          <em>The C Programming Language – Brian W. Kernighan & Dennis M. Ritchie</em><br>
+          <em>Programming in C – Reema Thareja</em><br>
+          <em>Let Us C – Yashavant Kanetkar</em>
+        </p>
+      </details>
+      <details>
+        <summary>❓ Questions</summary>
+        <p><em>Previous year questions will be added soon. Focus on pointers, memory management, and file handling.</em></p>
+      </details>
+      <details>
+        <summary>📝 Notes</summary>
+        <blockquote>Pointer = variable holding an address. *ptr dereferences it. Always free dynamically allocated memory to avoid memory leaks.</blockquote>
+      </details>
+    </details>
+
+    <details class="subject-card">
+      <summary>Foundations of AI Algorithms</summary>
+      <details>
+        <summary>📋 Topics</summary>
+        <ul>
+          <li>Introduction to Soft Computing, Fuzzy vs Crisp Sets</li>
+          <li>Artificial Neural Networks (ANN), Supervised/Unsupervised Learning</li>
+          <li>Activation Functions, McCulloch Pitts Neuron Model</li>
+          <li>Back-propagation network, Learning factors</li>
+          <li>Genetic Algorithms (GA) – Encoding, Selection, Crossover, Mutation</li>
+        </ul>
+      </details>
+      <details>
+        <summary>📚 References</summary>
+        <p>
+          <em>Principles of Soft Computing – S.N. Sivanandam & SN Deepa</em><br>
+          <em>Soft Computing and AI – D. K. Pratihar</em><br>
+          <em>Neural Networks: A Comprehensive Foundation – S. Haykin</em>
+        </p>
+      </details>
+      <details>
+        <summary>❓ Questions</summary>
+        <p><em>Previous year questions will be added soon. Focus on perceptron learning rules and GA operators.</em></p>
+      </details>
+      <details>
+        <summary>📝 Notes</summary>
+        <blockquote>Fuzzy logic deals with reasoning that is approximate rather than fixed and exact. GA is inspired by the process of natural selection.</blockquote>
+      </details>
+    </details>
+
+    <details class="subject-card">
+      <summary>Front End Engineering - 1</summary>
+      <details>
+        <summary>📋 Topics</summary>
+        <ul>
+          <li>JavaScript Basics (ES6+, Variables, Data Types)</li>
+          <li>Operators, Control Flow, Functions & Scoping, Closures</li>
+          <li>Arrays, Objects, Destructuring, JSON Handling</li>
+          <li>DOM Manipulation, Event Handling, Form Validation</li>
+          <li>Asynchronous JavaScript (Callbacks, Promises, async/await, Event loop)</li>
+          <li>Version Control with Git and GitHub</li>
+        </ul>
+      </details>
+      <details>
+        <summary>📚 References</summary>
+        <p>
+          <em>Professional JavaScript for Web Developers – Nicholas C. Zakas</em><br>
+          <em>Beginning JavaScript – Jeremy McPeak and Paul Wilton</em><br>
+          <em>You Don’t Know JS Yet – Kyle Simpson</em>
+        </p>
+      </details>
+      <details>
+        <summary>❓ Questions</summary>
+        <p><em>Previous year questions will be added soon. Master DOM manipulation and Promises.</em></p>
+      </details>
+      <details>
+        <summary>📝 Notes</summary>
+        <blockquote>Understand the event loop and how asynchronous operations are handled in JavaScript. Use const by default, let when mutation is needed.</blockquote>
+      </details>
+    </details>
+
+    <details class="subject-card">
+      <summary>Operating System and Linux Fundamentals</summary>
+      <details>
+        <summary>📋 Topics</summary>
+        <ul>
+          <li>OS Structure, Monolithic/Microkernel, System Calls</li>
+          <li>Process Management, Threads, CPU Scheduling (FCFS, SJF, RR)</li>
+          <li>Process Synchronization, Deadlocks, Banker's Algorithm</li>
+          <li>Memory Management, Paging, Virtual Memory, Thrashing</li>
+          <li>File System Concepts, Directory Structures, Linux Commands</li>
+        </ul>
+      </details>
+      <details>
+        <summary>📚 References</summary>
+        <p>
+          <em>Operating System Concepts – Abraham Silberschatz, Peter Baer Galvin, Greg Gagne</em><br>
+          <em>Modern Operating Systems – Andrew S. Tanenbaum</em><br>
+          <em>Understanding the Linux Kernel – Daniel P. Bovet, Marco Cesati</em>
+        </p>
+      </details>
+      <details>
+        <summary>❓ Questions</summary>
+        <p><em>Previous year questions will be added soon. Focus on CPU scheduling algorithms and Banker's algorithm.</em></p>
+      </details>
+      <details>
+        <summary>📝 Notes</summary>
+        <blockquote>Deadlock requires four conditions: mutual exclusion, hold and wait, no preemption, and circular wait. Linux commands like ls, cd, chmod are essential.</blockquote>
+      </details>
+    </details>
+
+    <details class="subject-card">
+      <summary>Engineering Chemistry</summary>
+      <details>
+        <summary>📋 Topics</summary>
+        <ul>
+          <li>Water Chemistry – Hardness, Treatment, Boiler Problems</li>
+          <li>Electrochemistry – EMF, Nernst Equation, Corrosion</li>
+          <li>Polymers – Plastics, Rubber, Fibres</li>
+          <li>Fuels & Combustion – Calorific Value</li>
+          <li>Lubricants – Types, Properties, Testing</li>
+        </ul>
+      </details>
+      <details>
+        <summary>📚 References</summary>
+        <p>
+          <em>Engineering Chemistry – Jain & Jain</em><br>
+          <em>Engineering Chemistry – O.G. Palanna</em>
+        </p>
+      </details>
+      <details>
+        <summary>❓ Questions</summary>
+        <p><em>Previous year questions will be added soon. Nernst equation problems are common.</em></p>
+      </details>
+      <details>
+        <summary>📝 Notes</summary>
+        <blockquote>Temporary hardness removed by boiling; permanent needs chemicals. Nernst: E = E° – (RT/nF)ln Q.</blockquote>
+      </details>
+    </details>
+
+    <details class="subject-card">
+      <summary>Engineering Drawing</summary>
+      <details>
+        <summary>📋 Topics</summary>
+        <ul>
+          <li>Projection of Points & Lines</li>
+          <li>Projection of Planes & Solids</li>
+          <li>Orthographic Projections – 1st & 3rd Angle</li>
+          <li>Isometric & Oblique Drawing</li>
+          <li>Sectional Views & Development of Surfaces</li>
+        </ul>
+      </details>
+      <details>
+        <summary>📚 References</summary>
+        <p>
+          <em>Engineering Drawing – N.D. Bhatt</em><br>
+          <em>Engineering Graphics – K.L. Narayana</em>
+        </p>
+      </details>
+      <details>
+        <summary>❓ Questions</summary>
+        <p><em>Previous year questions will be added soon. Practice multi-view orthographic projections.</em></p>
+      </details>
+      <details>
+        <summary>📝 Notes</summary>
+        <blockquote>1st angle: object between viewer and plane. 3rd angle: plane between viewer and object. Label views: FV, TV, SV.</blockquote>
+      </details>
+    </details>
+  </div>
+
+  <p style="text-align: center;"><small>ℹ️ Topics follow the standard 2nd-semester syllabus.</small></p>
+</section>
+</main>
+
+<footer>
+  <p class="footer-text">EduVault &copy; 2025 — Built exclusively for the students of Chitkara University. 🎓</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

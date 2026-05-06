@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog & Q&A - EduVault</title>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- rule wali window -->
+<div id="rules-overlay" style="display: none;">
+  <div class="modal-content">
+    <div class="modal-icon">📜</div>
+    <h2 class="modal-title">Community Guidelines</h2>
+    <p class="modal-desc" style="text-align: left;">
+      Please abide by these rules to keep our discussions helpful and respectful:<br><br>
+      ✅ <strong>Be Respectful:</strong> Treat everyone with kindness and respect.<br>
+      ✅ <strong>Stay on Topic:</strong> Keep posts relevant to your selected category.<br>
+      ❌ <strong>No Hate Speech:</strong> Bullying, harassment, or discrimination is forbidden.<br>
+      ❌ <strong>No Spam:</strong> Avoid irrelevant promotions or repeated links.
+    </p>
+    <button class="modal-btn" onclick="acceptRules('blog')">I Agree</button>
+  </div>
+</div>
+<script>
+  if (!sessionStorage.getItem('rules_blog_accepted')) {
+    document.getElementById('rules-overlay').style.display = 'flex';
+  }
+  function acceptRules(page) {
+    sessionStorage.setItem('rules_' + page + '_accepted', 'true');
+    document.getElementById('rules-overlay').style.display = 'none';
+  }
+</script>
+<!-- 
+navigation bar -->
+<nav>
+    <button onclick="window.location.href='index.html'">Home</button>
+    <button onclick="window.location.href='education.html'">Education</button>
+    <button onclick="window.location.href='market.html'">Market</button>
+    <button onclick="window.location.href='blog.html'">Blog</button>
+    <button onclick="window.location.href='map.html'">Map</button>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">🌙</button>
+  </nav>
+
+<header>
+  <h1>💬 Student Blog & Q&A</h1>
+  <h3 id="greeting" class="greeting-text"></h3>
+</header>
+
+<main>
+<section id="blog">
+  <p>Ask questions and help your fellow students.</p>
+
+  <article>
+    <h3>Create a Post</h3>
+    <div class="flex-row">
+      <p class="flex-1">
+        <label>Your Name (Optional)</label>
+        <input type="text" id="q-name" placeholder="Your name or 'Anonymous'" class="input-full">
+      </p>
+      <p class="flex-1">
+        <label>Post Type</label>
+        <select id="q-type" class="input-full">
+          <option value="Question">Question</option>
+          <option value="Suggestion">Suggestion</option>
+          <option value="Announcement">Announcement</option>
+          <option value="Discussion">Discussion</option>
+        </select>
+      </p>
+      <p class="flex-1">
+        <label>Category</label>
+        <select id="q-cat" class="input-full">
+          <option value="General">General</option>
+          <option value="Hostel">Hostel & Mess</option>
+          <option value="Academics">Academics</option>
+          <option value="Events">Events & Fests</option>
+        </select>
+      </p>
+    </div>
+    <p>
+      <label>Your Post</label>
+      <textarea id="q-text" placeholder="What do you want to share with the community?" class="input-full"></textarea>
+    </p>
+    <button onclick="postQuestion()">Submit Post</button>
+  </article>
+
+  <h3>Community Posts</h3>
+  <div id="questions-container">
+    <p>No posts yet. Start the conversation!</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="footer-text">EduVault &copy; 2025 — Built exclusively for the students of Chitkara University. 🎓</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
